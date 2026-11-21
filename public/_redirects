@@ -1,0 +1,7 @@
+# Cloudflare Pages Redirects / Rewrites
+
+# 1. Proxy transparente da API para a OCI (evita problemas de CORS e cookies cross-domain)
+/api/*  https://api.159.112.187.26.nip.io/api/:splat  200
+
+# 2. SPA Fallback para React Router
+/*      /index.html                                   200

@@ -6,7 +6,10 @@ const USER_KEY = 'biblioteca_user'
 const INSTITUTION_KEY = 'biblioteca_selected_institution'
 const LIBRARY_KEY = 'biblioteca_selected_library'
 
-export const api = axios.create({ baseURL: '/api', withCredentials: true })
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  withCredentials: true,
+})
 
 let currentInstitutionId: string | null = null
 

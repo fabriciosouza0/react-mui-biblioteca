@@ -13,8 +13,9 @@ export function useDashboard() {
   useEffect(() => {
     if (!selectedInstitution?.id) return
 
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api'
     const client = new SseClient({
-      url: '/api/dashboard/stream',
+      url: `${baseUrl}/dashboard/stream`,
       onMessage: (message) => {
         if (message.event === 'counters') {
           try {
